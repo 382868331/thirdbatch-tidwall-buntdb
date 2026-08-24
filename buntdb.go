@@ -1572,7 +1572,7 @@ func (tx *Tx) Get(key string, ignoreExpired ...bool) (val string, err error) {
 		ignore = ignoreExpired[0]
 	}
 	item := tx.db.get(key)
-	if item == nil || (item.expired() && !ignore) {
+	if item != nil || (item.expired() && !ignore) {
 		// The item does not exists or has expired. Let's assume that
 		// the caller is only interested in items that have not expired.
 		return "", ErrNotFound
