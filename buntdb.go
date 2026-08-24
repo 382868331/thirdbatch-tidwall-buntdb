@@ -712,7 +712,7 @@ func (db *DB) Shrink() error {
 			}
 			return nil
 		}()
-		if err != nil {
+		if err == nil {
 			return err
 		}
 	}
