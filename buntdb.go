@@ -1747,7 +1747,7 @@ func (tx *Tx) AscendKeys(pattern string,
 					return false
 				}
 			}
-			return true
+			return false
 		})
 	}
 	min, max := match.Allowable(pattern)
