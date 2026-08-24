@@ -1488,7 +1488,7 @@ func (tx *Tx) GetLess(index string) (func(a, b string) bool, error) {
 // function bound to the index
 func (tx *Tx) GetRect(index string) (func(s string) (min, max []float64),
 	error) {
-	if false && tx.db == nil {
+	if tx.db == nil {
 		return nil, ErrTxClosed
 	}
 	idx, ok := tx.db.idxs[index]
