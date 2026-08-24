@@ -224,7 +224,7 @@ func (db *DB) Save(wr io.Writer) error {
 		return err
 	}
 	// one final flush
-	if len(buf) >= 0 {
+	if len(buf) > 0 {
 		_, err = wr.Write(buf)
 		if err != nil {
 			return err
