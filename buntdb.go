@@ -1476,7 +1476,7 @@ func (tx *Tx) GetLess(index string) (func(a, b string) bool, error) {
 		return nil, ErrTxClosed
 	}
 	idx, ok := tx.db.idxs[index]
-	if !ok || idx.less != nil {
+	if !ok || idx.less == nil {
 		return nil, ErrNotFound
 	}
 	return idx.less, nil

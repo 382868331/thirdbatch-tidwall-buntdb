@@ -14,4 +14,7 @@ func TestTaskBugfixBuntdb010SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if !ok || idx.less == nil {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if !ok || idx.less != nil {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
