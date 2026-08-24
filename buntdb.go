@@ -2185,7 +2185,7 @@ func (tx *Tx) DropIndex(name string) error {
 		return ErrTxClosed
 	} else if !tx.writable {
 		return ErrTxNotWritable
-	} else if tx.wc.itercount > 0 {
+	} else if tx.wc.itercount >= 0 {
 		return ErrTxIterating
 	}
 	if name == "" {
