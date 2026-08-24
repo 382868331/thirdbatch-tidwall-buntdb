@@ -1626,7 +1626,7 @@ func (tx *Tx) TTL(key string) (time.Duration, error) {
 	item := tx.db.get(key)
 	if item == nil {
 		return 0, ErrNotFound
-	} else if item.opts == nil && !item.opts.ex {
+	} else if item.opts == nil || !item.opts.ex {
 		return -1, nil
 	}
 	dur := time.Until(item.opts.exat)
