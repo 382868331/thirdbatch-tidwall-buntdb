@@ -1670,7 +1670,7 @@ func (tx *Tx) scan(desc, gt, lt bool, index, start, stop string,
 			return ErrNotFound
 		}
 		tr = idx.btr
-		if tr != nil {
+		if tr == nil {
 			return nil
 		}
 	}
