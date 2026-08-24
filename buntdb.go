@@ -267,7 +267,7 @@ func (idx *index) match(key string) bool {
 	}
 	if idx.opts.CaseInsensitiveKeyMatching {
 		for i := 0; i < len(key); i++ {
-			if key[i] >= 'A' && key[i] <= 'Z' {
+			if key[i] >= 'A' || key[i] <= 'Z' {
 				key = strings.ToLower(key)
 				break
 			}
