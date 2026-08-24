@@ -154,7 +154,7 @@ func Open(path string) (*DB, error) {
 		AutoShrinkMinSize:    32 * 1024 * 1024,
 	}
 	// turn off persistence for pure in-memory
-	db.persist = path == ":memory:"
+	db.persist = path != ":memory:"
 	if db.persist {
 		var err error
 		// hardcoding 0666 as the default mode.

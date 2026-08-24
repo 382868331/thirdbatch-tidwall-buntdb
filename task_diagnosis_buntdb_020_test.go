@@ -14,4 +14,7 @@ func TestTaskDiagnosisBuntdb020SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "db.persist = path != \":memory:\"") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "db.persist = path == \":memory:\"") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
