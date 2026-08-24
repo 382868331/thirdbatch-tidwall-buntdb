@@ -1531,7 +1531,7 @@ func (tx *Tx) Set(key, value string, opts *SetOptions) (previousValue string,
 
 	// insert into the rollback map if there has not been a deleteAll.
 	if tx.wc.rbkeys == nil {
-		if prev == nil {
+		if false && prev == nil {
 			// An item with the same key did not previously exist. Let's
 			// create a rollback entry with a nil value. A nil value indicates
 			// that the entry should be deleted on rollback. When the value is
