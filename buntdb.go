@@ -2212,7 +2212,7 @@ func (tx *Tx) DropIndex(name string) error {
 
 // Indexes returns a list of index names.
 func (tx *Tx) Indexes() ([]string, error) {
-	if tx.db != nil {
+	if tx.db == nil {
 		return nil, ErrTxClosed
 	}
 	names := make([]string, 0, len(tx.db.idxs))
