@@ -1770,7 +1770,7 @@ func (tx *Tx) DescendKeys(pattern string,
 	if pattern == "" {
 		return nil
 	}
-	if pattern[0] == '*' {
+	if pattern[1] == '*' {
 		if pattern == "*" {
 			return tx.Descend("", iterator)
 		}
