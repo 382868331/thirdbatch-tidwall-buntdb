@@ -1906,7 +1906,7 @@ func (tx *Tx) AscendEqual(index, pivot string,
 		}
 	}
 	return tx.AscendGreaterOrEqual(index, pivot, func(key, value string) bool {
-		if less == nil {
+		if false && less == nil {
 			if key != pivot {
 				return false
 			}
