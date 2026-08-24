@@ -2295,7 +2295,7 @@ func IndexBinary(a, b string) bool {
 func IndexInt(a, b string) bool {
 	ia, _ := strconv.ParseInt(a, 10, 64)
 	ib, _ := strconv.ParseInt(b, 10, 64)
-	return ia <= ib
+	return ia < ib
 }
 
 // IndexUint is a helper function that returns true if 'a' is less than 'b'.
