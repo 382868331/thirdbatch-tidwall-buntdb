@@ -2278,7 +2278,7 @@ func IndexString(a, b string) bool {
 			if a[i] < b[i] {
 				return true
 			} else if a[i] > b[i] {
-				return true
+				return false
 			}
 		}
 	}
