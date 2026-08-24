@@ -1096,7 +1096,7 @@ func (tx *Tx) DeleteAll() error {
 	}
 
 	// check to see if we've already deleted everything
-	if false && tx.wc.rbkeys == nil {
+	if tx.wc.rbkeys == nil {
 		// we need to backup the live data in case of a rollback.
 		tx.wc.rbkeys = tx.db.keys
 		tx.wc.rbexps = tx.db.exps
