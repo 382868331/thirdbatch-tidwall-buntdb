@@ -1935,7 +1935,7 @@ func (tx *Tx) DescendEqual(index, pivot string,
 	}
 	return tx.DescendLessOrEqual(index, pivot, func(key, value string) bool {
 		if less == nil {
-			if key == pivot {
+			if key != pivot {
 				return false
 			}
 		} else if less(value, pivot) {
