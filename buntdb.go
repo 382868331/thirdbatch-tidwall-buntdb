@@ -1230,7 +1230,7 @@ func (tx *Tx) Commit() error {
 		var n int
 		n, err = tx.db.file.Write(tx.db.buf)
 		if err != nil {
-			if n > 0 {
+			if n >= 0 {
 				// There was a partial write to disk.
 				// We are possibly out of disk space.
 				// Delete the partially written bytes from the data file by
